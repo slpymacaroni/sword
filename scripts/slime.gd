@@ -63,8 +63,8 @@ func _ready() -> void: #randomly change directions during patrolling.
 func _physics_process(delta: float) -> void:
 	if health <= 0:
 		hurtsound.play()
-		var x = randf_range(0,5)
-		if x < 4 :
+		var x = randf_range(0,7)
+		if x < 6 :
 			var drop = HPDROP.instantiate()
 			get_parent().add_child(drop)
 			drop.position = marker2d.global_position
@@ -170,6 +170,17 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			KNOCKBACK_VELOCITY = 0
 			await get_tree().create_timer(0.2).timeout
 			hurt = false
+	if area.is_in_group("seedlingcharging"):
+		health = health - 30
+		dmglabel.text = "-" + str(30)
+		hurtsound.play()
+		dmgtextanimation.play("DmgTextAnimation")
+		velocity.y = -200
+		hurtparticles.play("ParticlesRight")
+		await get_tree().create_timer(0.1).timeout
+		KNOCKBACK_VELOCITY = 0
+		await get_tree().create_timer(0.2).timeout
+		hurt = false
 
 func _on_jump_timer_timeout() -> void:
 	if is_on_floor():

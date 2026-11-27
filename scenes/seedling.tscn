@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://csxgyh7d8lawn"]
 
 [ext_resource type="Script" uid="uid://yw1670r38rdd" path="res://scripts/seedling.gd" id="1_f6xnr"]
-[ext_resource type="Texture2D" uid="uid://0atlbv853rdr" path="res://assets/sprites/slime_green.png" id="2_f6xnr"]
 [ext_resource type="Texture2D" uid="uid://co70oo6tgwmua" path="res://assets/sprites/spottedindicator.png" id="3_080j0"]
 [ext_resource type="Texture2D" uid="uid://d2parb863ffxk" path="res://assets/sprites/SeedlingSpritesheet.png" id="3_f6xnr"]
 [ext_resource type="AudioStream" uid="uid://bvd7wmievbabx" path="res://assets/sounds/hurt.wav" id="4_08aj5"]
@@ -10,17 +9,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_pjw23"]
 radius = 6.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2npkn"]
-atlas = ExtResource("2_f6xnr")
-region = Rect2(0, 54, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gstla"]
-atlas = ExtResource("2_f6xnr")
-region = Rect2(48, 54, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
-atlas = ExtResource("2_f6xnr")
-region = Rect2(24, 54, 24, 18)
+[sub_resource type="AtlasTexture" id="AtlasTexture_mks2r"]
+atlas = ExtResource("3_f6xnr")
+region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_080j0"]
 load_path = "res://.godot/imported/SeedlingSpritesheet.png-eb99adce68ff768284efaa70b71da1f1.ctex"
@@ -53,13 +44,7 @@ region = Rect2(48, 0, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2npkn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gstla")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fd6lc")
+"texture": SubResource("AtlasTexture_mks2r")
 }],
 "loop": 0,
 "name": &"hurt",
@@ -75,6 +60,23 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6xnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_080j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbexo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3s1ve")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -109,7 +111,59 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(0.75, 0.75)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("detectionrange/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("detectionrange/CollisionShape2D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("detectionrange/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_pjw23"]
+resource_name = "detectionrangeleft"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("detectionrange/CollisionShape2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.75, 0.75)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -136,44 +190,20 @@ tracks/2/keys = {
 "values": [0.0]
 }
 
-[sub_resource type="Animation" id="Animation_pjw23"]
-resource_name = "detectionrangeleft"
+[sub_resource type="Animation" id="Animation_73r4t"]
+resource_name = "detectionrangeoff"
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("detectionrange/CollisionShape2D:scale")
+tracks/0/path = NodePath("detectionrange/CollisionShape2D:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.001),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("detectionrange/CollisionShape2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("detectionrange/CollisionShape2D:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_2npkn"]
@@ -213,18 +243,19 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.001),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1, 1)]
+"values": [Vector2(-0.75, 0.75)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fd6lc"]
 _data = {
 &"RESET": SubResource("Animation_n6pvg"),
 &"detectionrangeleft": SubResource("Animation_pjw23"),
+&"detectionrangeoff": SubResource("Animation_73r4t"),
 &"detectionrangeright": SubResource("Animation_2npkn")
 }
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_n6pvg"]
-points = PackedVector2Array(129, -65, 131, 35, 0, 0)
+points = PackedVector2Array(157.33333, -9.333334, 157.33333, 6.6666665, 0, 0)
 
 [sub_resource type="Animation" id="Animation_fd6lc"]
 length = 0.001
@@ -447,7 +478,6 @@ collision_layer = 4
 collision_mask = 5
 platform_on_leave = 2
 script = ExtResource("1_f6xnr")
-health = 120
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=328954173]
 position = Vector2(0, -7)
@@ -476,8 +506,8 @@ target_position = Vector2(0, 6)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=55365400]
 position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_r6lhj")
-animation = &"walking"
-frame_progress = 0.22212519
+animation = &"hurt"
+frame_progress = 1.0
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1487187974]
 collision_layer = 2
@@ -493,15 +523,17 @@ libraries/ = SubResource("AnimationLibrary_fd6lc")
 [node name="detectionrange" type="Area2D" parent="." unique_id=851715341]
 position = Vector2(-8, -6)
 scale = Vector2(-1, 1)
-collision_mask = 2
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detectionrange" unique_id=1317662232]
+scale = Vector2(0.75, 0.75)
 shape = SubResource("ConvexPolygonShape2D_n6pvg")
 
 [node name="spottedindicator" type="AnimationPlayer" parent="." unique_id=1203028668]
 libraries/ = SubResource("AnimationLibrary_v5wyi")
 
 [node name="Spottedindicator" type="Sprite2D" parent="." unique_id=50047365]
+visible = false
 position = Vector2(0, -19)
 texture = ExtResource("3_080j0")
 
@@ -509,7 +541,7 @@ texture = ExtResource("3_080j0")
 wait_time = 10.0
 one_shot = true
 
-[node name="damagingarea" type="Area2D" parent="." unique_id=1150507237 groups=["slime"]]
+[node name="damagingarea" type="Area2D" parent="." unique_id=1150507237 groups=["seedling"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="damagingarea" unique_id=1090073527]
 position = Vector2(0, -10)
@@ -546,6 +578,13 @@ text = "It didnt work idiot"
 [node name="Marker2D" type="Marker2D" parent="." unique_id=580873433]
 position = Vector2(0, -7)
 
+[node name="debuglabel" type="Label" parent="." unique_id=194506246]
+offset_left = -19.0
+offset_top = -37.0
+offset_right = 21.0
+offset_bottom = -14.0
+scale = Vector2(0.3, 0.3)
+
 [connection signal="area_entered" from="hurtbox" to="." method="_on_hurtbox_area_entered"]
-[connection signal="body_entered" from="detectionrange" to="." method="_on_detectionrange_body_entered"]
+[connection signal="area_entered" from="detectionrange" to="." method="_on_detectionrange_area_entered"]
 [connection signal="timeout" from="looptimer" to="." method="_on_looptimer_timeout"]

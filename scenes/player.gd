@@ -56,6 +56,10 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var wall_jumping: bool = false
 @onready var wall_jump_velocity
 @onready var hpbarfill = $HUD/Control/HPBarFill
+@onready var stopwatch = $HUD/Control/stopwatch
+@onready var time: int = 0
+@onready var stopwatchstopped: bool = false
+
 
 func _ready() -> void:
 	animation_player.play("RESET")
@@ -73,12 +77,14 @@ func _ready() -> void:
 	if get_tree().current_scene.name == "level3":
 		levellabel.text = "Level 3"
 		levellabel.position.x = 125
+	_startstopwatch()
 
 
 
 func _process(delta: float):
 	move_and_slide()
 	hpbarfill.size.y = health / 4.65
+	stopwatch.text = str(time)
 	if Input.is_action_pressed("sword") and attacking == false and is_on_floor():
 		attack()
 		if comboing == false:
@@ -249,6 +255,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.name == "crystal":
 		levellabel.text = "Level Completed!"
 		levellabel.position.x = 77
+		_stopstopwatch()
 		await get_tree().create_timer(1).timeout
 	if area.is_in_group("slime") and not area.is_in_group("ice"):
 		dmgtintanimation.play("Dmgtint")
@@ -296,8 +303,49 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		await get_tree().create_timer(2).timeout
 		SPEED = 140
 		icetint.energy = 0
-
-
+	elif area.is_in_group("seedling") and not area.is_in_group("seedlingcharging"):
+		dmgtintanimation.play("Dmgtint")
+		ShakeAnimation.play("Shake1")
+		camera._screenshake()
+		hitstoptimer.start()
+		Engine.time_scale = 0.01
+		health += -10
+		hurtsound.play()
+		hitimmunityplayer.play("hit_immunity")
+		if global_position.x < area.global_position.x: # if the slime is on the right
+			SPEED = 140
+			KNOCKBACK_VELOCITY = randf_range(-200.0 , -350.0)
+			velocity.y = randf_range( -150.0, -200.0 )
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+		elif  global_position.x > area.global_position.x: # if the slime is on the left
+			SPEED = 140
+			KNOCKBACK_VELOCITY = randf_range(200.0 , 350.0)
+			velocity.y = randf_range( -150.0, -200.0 )
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+	elif area.is_in_group("seedlingcharging"):
+		dmgtintanimation.play("Dmgtint")
+		ShakeAnimation.play("Shake1")
+		camera._screenshake()
+		hitstoptimer.start()
+		Engine.time_scale = 0.01
+		health += -30
+		hurtsound.play()
+		hitimmunityplayer.play("hit_immunity")
+		if global_position.x < area.global_position.x: # if the slime is on the right
+			SPEED = 140
+			KNOCKBACK_VELOCITY = randf_range(-200.0 , -350.0)
+			velocity.y = randf_range( -150.0, -200.0 )
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+		elif  global_position.x > area.global_position.x: # if the slime is on the left
+			SPEED = 140
+			KNOCKBACK_VELOCITY = randf_range(200.0 , 350.0)
+			velocity.y = randf_range( -150.0, -200.0 )
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			
 func _on_leveltimer_timeout() -> void:
 	levellabel.text = "Time's up!"
 	levellabel.position.x = 110
@@ -310,3 +358,13 @@ func _on_leveltimer_timeout() -> void:
 
 func _on_hitstoptimer_timeout() -> void:
 	Engine.time_scale = 1
+
+func _startstopwatch():
+	if stopwatchstopped == false:
+		await get_tree().create_timer(1).timeout
+		time += 1
+		_startstopwatch()
+
+
+func _stopstopwatch():
+	stopwatchstopped = true
