@@ -1243,6 +1243,7 @@ theme_override_fonts/font = ExtResource("4_dqkch")
 text = "4"
 horizontal_alignment = 2
 
+<<<<<<< HEAD
 [node name="ResultsScreenOverlay" type="Sprite2D" parent="HUD/Control" unique_id=666431459]
 visible = false
 position = Vector2(160, 90)
@@ -1327,6 +1328,8 @@ offset_right = 36.0
 offset_bottom = 165.0
 color = Color(0, 0.941, 0.4, 1)
 
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 [node name="Dmgtintanimation" type="AnimationPlayer" parent="HUD" unique_id=398856719]
 libraries/ = SubResource("AnimationLibrary_jej6c")
 

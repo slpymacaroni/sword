@@ -10,7 +10,10 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	crosshair.global_position = level1marker.global_position #sets the crosshair on level1
+<<<<<<< HEAD
 	
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

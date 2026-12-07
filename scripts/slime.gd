@@ -63,7 +63,10 @@ func _ready() -> void: #randomly change directions during patrolling.
 func _physics_process(delta: float) -> void:
 	if health <= 0:
 		hurtsound.play()
+<<<<<<< HEAD
 		player._KilledEnemy()
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 		var x = randf_range(0,7)
 		if x < 6 :
 			var drop = HPDROP.instantiate()

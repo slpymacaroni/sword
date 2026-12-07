@@ -71,7 +71,10 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		hurtsound.play()
 		var x = randf_range(0,7)
+<<<<<<< HEAD
 		player._KilledEnemy()
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 		if x < 6 :
 			var drop = HPDROP.instantiate()
 			get_parent().add_child(drop)
