@@ -55,6 +55,7 @@ gravity = Vector3(0, -24.5, 0)
 color_ramp = SubResource("GradientTexture1D_ikr2t")
 
 [node name="healthpickup" type="CharacterBody2D" unique_id=1014521605]
+collision_layer = 4
 script = ExtResource("1_iu010")
 
 [node name="area2d" type="Area2D" parent="." unique_id=882924635 groups=["healthpickup"]]
