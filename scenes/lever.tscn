@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dwjujoxnmc3he"]
 
-[ext_resource type="Script" uid="uid://been2qhmgmq1k" path="res://lever.gd" id="1_ncfea"]
+[ext_resource type="Script" uid="uid://been2qhmgmq1k" path="res://scripts/lever.gd" id="1_ncfea"]
 [ext_resource type="Texture2D" uid="uid://b67sovhslld57" path="res://assets/sprites/Lever.png" id="2_qxmkn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8di2w"]
