@@ -65,7 +65,10 @@ func _ready() -> void: #randomly change directions during patrolling.
 func _physics_process(delta: float) -> void:
 	if health <= 0:
 		hurtsound.play()
+<<<<<<< HEAD
 		player._KilledEnemy()
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 		var drop = HPDROP.instantiate()
 		get_parent().add_child(drop)
 		drop.global_position = marker2d.global_position
@@ -117,7 +120,11 @@ func _physics_process(delta: float) -> void:
 				SPEED = 0
 				jump_timer.stop()
 				animated_sprite_2d.play("hurt")
+<<<<<<< HEAD
 				KNOCKBACK_VELOCITY = randf_range(300.0 , 300.0)
+=======
+				KNOCKBACK_VELOCITY = randf_range(-3000.0 , -3000.0)
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 				await get_tree().create_timer(0.1).timeout
 				KNOCKBACK_VELOCITY = 0
 				await get_tree().create_timer(0.2).timeout
@@ -129,7 +136,11 @@ func _physics_process(delta: float) -> void:
 				SPEED = 0
 				jump_timer.stop()
 				animated_sprite_2d.play("hurt")
+<<<<<<< HEAD
 				KNOCKBACK_VELOCITY = randf_range(-300 , -300)
+=======
+				KNOCKBACK_VELOCITY = randf_range(3000 , 3000)
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 				await get_tree().create_timer(0.1).timeout
 				KNOCKBACK_VELOCITY = 0
 				await get_tree().create_timer(0.2).timeout

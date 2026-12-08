@@ -308,8 +308,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		await get_tree().create_timer(0.2).timeout
 		hpbarfill.color = Color(0.92, 0.0, 0.322, 1.0)
 		await get_tree().create_timer(0.2).timeout
-	elif area.is_in_group("fuelpickup") and Fuel < 10:
-		Fuel += 1
 	elif area.name == "crystal":
 		levellabel.text = "Level Completed!"
 		levellabel.position.x = 77

@@ -7,11 +7,15 @@
 [ext_resource type="Texture2D" uid="uid://cevp2bkqt1unk" path="res://assets/sprites/plains_tileset.png" id="3_8vx1g"]
 [ext_resource type="Texture2D" uid="uid://dbcug5niexpyy" path="res://assets/sprites/iso-crosshair.png" id="5_8acgm"]
 [ext_resource type="Texture2D" uid="uid://bdf54a4b1atax" path="res://assets/sprites/iso-goalcrystal.png" id="5_8vx1g"]
+<<<<<<< HEAD
 [ext_resource type="Texture2D" uid="uid://dqij7biq3a0ld" path="res://assets/sprites/stone-iso-tileset.png" id="5_ra7vv"]
 [ext_resource type="FontFile" uid="uid://jp25ujyq7j7w" path="res://assets/fonts/PixelOperator8.ttf" id="8_dj2j8"]
 [ext_resource type="Texture2D" uid="uid://pe5114xt310u" path="res://assets/parallax/WorldMapLayer-1.png" id="10_hndj3"]
 [ext_resource type="Texture2D" uid="uid://b6x81ppr3iin0" path="res://assets/parallax/WorldMapLayer-3.png" id="12_3v0py"]
 [ext_resource type="Texture2D" uid="uid://cwmxo54dydphv" path="res://assets/parallax/WorldMapLayer-4.png" id="13_2d5ub"]
+=======
+[ext_resource type="FontFile" uid="uid://jp25ujyq7j7w" path="res://assets/fonts/PixelOperator8.ttf" id="8_dj2j8"]
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tahli"]
 texture = ExtResource("1_8l25j")
@@ -120,10 +124,13 @@ sources/1 = SubResource("TileSetScenesCollectionSource_8vx1g")
 sources/2 = SubResource("TileSetAtlasSource_8vx1g")
 sources/4 = SubResource("TileSetAtlasSource_dj2j8")
 
+<<<<<<< HEAD
 [sub_resource type="AtlasTexture" id="AtlasTexture_ra7vv"]
 atlas = ExtResource("5_8vx1g")
 region = Rect2(16, 0, 16, 23)
 
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 [sub_resource type="AtlasTexture" id="AtlasTexture_eg0r8"]
 atlas = ExtResource("5_8vx1g")
 region = Rect2(0, 0, 16, 23)
@@ -132,6 +139,7 @@ region = Rect2(0, 0, 16, 23)
 animations = [{
 "frames": [{
 "duration": 1.0,
+<<<<<<< HEAD
 "texture": SubResource("AtlasTexture_ra7vv")
 }],
 "loop": 1,
@@ -140,6 +148,8 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 "texture": SubResource("AtlasTexture_eg0r8")
 }],
 "loop": 1,
@@ -188,24 +198,38 @@ z_index = 3
 position = Vector2(16, 23)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Levels/Level1" unique_id=1426448067]
+<<<<<<< HEAD
 position = Vector2(1, -8)
+=======
+position = Vector2(0, -8)
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 sprite_frames = SubResource("SpriteFrames_ikr2t")
 animation = &"uncleared"
 
 [node name="level1marker" type="Marker2D" parent="Levels/Level1" unique_id=536824291]
+<<<<<<< HEAD
 position = Vector2(1, 0)
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 
 [node name="Level2" type="Node2D" parent="Levels" unique_id=1333488398]
 z_index = 3
 position = Vector2(16, -49)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Levels/Level2" unique_id=1023676588]
+<<<<<<< HEAD
 position = Vector2(1, -8)
+=======
+position = Vector2(0, -8)
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 sprite_frames = SubResource("SpriteFrames_ikr2t")
 animation = &"uncleared"
 
 [node name="level2marker" type="Marker2D" parent="Levels/Level2" unique_id=192882437]
+<<<<<<< HEAD
 position = Vector2(1, 0)
+=======
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
 
 [node name="crosshair" type="AnimatedSprite2D" parent="." unique_id=1063884094]
 z_index = 5
@@ -243,6 +267,7 @@ offset_top = 3.0
 offset_right = 354.0
 offset_bottom = 19.0
 scale = Vector2(0.5, 0.5)
+<<<<<<< HEAD
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_dj2j8")
 
@@ -273,3 +298,6 @@ repeat_times = 3
 [node name="Sprite2D" type="Sprite2D" parent="BGparallax/Parallax2D4" unique_id=1397217889]
 position = Vector2(-210, -62)
 texture = ExtResource("13_2d5ub")
+=======
+theme_override_fonts/font = ExtResource("8_dj2j8")
+>>>>>>> 6a0771c1d32018d44f2d1d8927c7c165c782669a
