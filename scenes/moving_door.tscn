@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cv80nu503dbxb"]
 
-[ext_resource type="Script" uid="uid://tucpehnrkqy6" path="res://moving_door.gd" id="1_bg7f2"]
+[ext_resource type="Script" uid="uid://tucpehnrkqy6" path="res://scripts/moving_door.gd" id="1_bg7f2"]
 [ext_resource type="Texture2D" uid="uid://p7l03dce6e1w" path="res://assets/sprites/moving_door.png" id="2_5r3as"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ikr2t"]

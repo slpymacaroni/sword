@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvx0liwsuu11l"]
 
-[ext_resource type="Script" uid="uid://crpdyo4p82y7k" path="res://iso_player.gd" id="1_jcy1f"]
+[ext_resource type="Script" uid="uid://crpdyo4p82y7k" path="res://scripts/iso_player.gd" id="1_jcy1f"]
 [ext_resource type="Texture2D" uid="uid://c7wiy4nn54sor" path="res://assets/sprites/iso-player.png" id="2_jcy1f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dj38d"]
