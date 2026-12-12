@@ -17,18 +17,14 @@ func _process(delta: float) -> void:
 
 	
 func _screenshake() -> void:
-	offset.y = randf_range(-3 , 3)
-	await get_tree().create_timer(0.2).timeout
-	offset.y = randf_range(-3 , 3)
-	await get_tree().create_timer(0.2).timeout
-
+	offset.y = randf_range(-4 , 4)
+	await get_tree().create_timer(0.1).timeout
+	offset.y = randf_range(-4 , 4)
+	await get_tree().create_timer(0.1).timeout
+	offset.y = randf_range(-4 , 4)
+	await get_tree().create_timer(0.1).timeout
+	offset.y = randf_range(-4 , 4)
+	await get_tree().create_timer(0.1).timeout
+	offset.y = randf_range(-4 , 4)
+	await get_tree().create_timer(0.1).timeout
 	offset.y = 0
-
-func _zoomout():
-	zoom = zoom / 1.017
-
-func _zoomin():
-	zoom = zoom * 1.017
-
-func _resetzoom():
-	zoom = Vector2(1 , 1)

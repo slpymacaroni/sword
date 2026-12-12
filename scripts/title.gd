@@ -3,18 +3,10 @@ extends Node2D
 @onready var startareahovering: bool = false
 @onready var quitareahovering: bool = false
 @onready var animationplayer = $AnimationPlayer
-@onready var bgm = $BGM
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	animationplayer.play("default")
-	_loopmusic()
-
-func _loopmusic():
-	await get_tree().create_timer(17.14).timeout
-	bgm.play()
-	_loopmusic()
+	animationplayer.play_backwards("default")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -30,6 +30,7 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var levellabel = $HUD/Control/Levellabel
 @onready var icetint = $HUD/Control/icetint
 @onready var hurtsound = $hurtsound
+@onready var whooshsound = $whooshsound
 @onready var freezetimer = $freezetimer
 @onready var flipattackareasplayer = $flipattackareasplayer
 @onready var animation_player4 = $AnimationPlayer4
@@ -57,9 +58,11 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var stopwatch = $HUD/Control/stopwatch
 @onready var time: int = 0
 @onready var stopwatchstopped: bool = false
+@onready var EnemiesKilled = 0
 @onready var ScoreLabel = $HUD/Control/ResultsScreenOverlay/ScoreLabel
 @onready var timelabel = $HUD/Control/ResultsScreenOverlay/TimeLabel
 @onready var HPremaininglabel = $HUD/Control/ResultsScreenOverlay/HealthRemainingLabel
+@onready var enemiesslainlabel = $HUD/Control/ResultsScreenOverlay/EnemiesSlainLabel
 @onready var ResultsScreenOverlay = $HUD/Control/ResultsScreenOverlay
 @onready var SpeedMultiplier = 1
 @onready var JumpMultiplier = 1
@@ -68,10 +71,6 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var MultiplierFill = $HUD/Control/MultiplierFill
 @onready var Fuel = 10
 @onready var MultiplierOn: bool = false
-@onready var WallCollisionRaycastRight = $WallCollisionRaycastRight
-@onready var WallCollisionRaycastLeft = $WallCollisionRaycastLeft
-@onready var powerupsound = $powerupsound
-
 
 
 func _ready() -> void:
@@ -101,9 +100,18 @@ func _process(delta: float):
 	move_and_slide()
 	hpbarfill.size.y = health / 4.65
 	stopwatch.text = str(time)
-	if Input.is_action_just_pressed("restart"):
-		MultiplierLimit = 0
-		get_tree().reload_current_scene()
+	if Input.is_action_pressed("sword") and attacking == false and is_on_floor():
+		attack()
+		if comboing == false:
+			combotimer.start()
+	elif Input.is_action_pressed("sword") and attacking == false and is_on_floor() == false:
+		jumpattack()
+	if Input.is_action_just_pressed("sword") and combotimer.time_left > 0 and combotimer.time_left != 0.3 and is_on_floor():
+		combo()
+	if Input.is_action_just_pressed("sword") and finishertimer.time_left > 0 and finishertimer.time_left != 0.4:
+		finisher()
+		attacking = false
+		SPEED = 140
 	if direction == 0 and Input.is_action_just_released("right") or Input.is_action_just_released("left"):
 		running = false
 	if health <= 0:
@@ -164,23 +172,18 @@ func _physics_process(delta: float) -> void:
 		JumpMultiplier = JumpMultiplier * 1.05
 		MultiplierLimit += 1
 		MultiplierOn = true
-		powerupsound.pitch_scale = SpeedMultiplier + 1
-		powerupsound.play()
-		camera._zoomout()
 	if MultiplierLimit < 11:
 		MultiplierFill.color = Color("00f066")
 	if Input.is_action_just_pressed("multiplier_down") and MultiplierLimit > 0:
 		SpeedMultiplier = SpeedMultiplier * 0.9
 		JumpMultiplier = JumpMultiplier * 0.95238095238
 		MultiplierLimit += -1
-		camera._zoomin()
 	if Fuel < 0:
 		SpeedMultiplier = 1
 		JumpMultiplier = 1
 		MultiplierLimit = 0
 		MultiplierFill.size.x += -4.5
 		MultiplierOn = false
-		camera._resetzoom()
 	if MultiplierOn == true:
 		if MultiplierLimit > 0:
 			Fuel += -0.01 * SpeedMultiplier
@@ -230,7 +233,6 @@ func _physics_process(delta: float) -> void:
 			await get_tree().create_timer(1).timeout
 			wall_jumping = false
 
-
 	# Go through semisolids
 	if Input.is_action_just_pressed("down"):
 		position.y += 2
@@ -245,15 +247,25 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = true
 
 	# Play animations
-	if direction == 0 and is_on_floor() and attacking == false and comboing == false and finishcombo == false:
-		animated_sprite_2d.play("idle")
-	elif is_on_floor() and dashing == false and attacking == false:
-		if Input.is_action_pressed("left") or Input.is_action_pressed("right"):
-				animated_sprite_2d.play("run")
-	if Input.is_action_just_pressed("jump"):
-		animated_sprite_2d.play("jump")
-	if Input.is_action_just_pressed("dash") and can_dash == true and not direction == 0 :
-		animated_sprite_2d.play("dash")
+	if Input.is_action_pressed("sword"):
+		if is_on_floor() == false:
+			animated_sprite_2d.play("sword_up")
+		if comboing == false and is_on_floor():
+			animated_sprite_2d.play("sword1")
+		if comboing == true:
+			animated_sprite_2d.play("sword2")
+		if finishcombo == true:
+			animated_sprite_2d.play("sword3")
+	else:
+		if direction == 0 and is_on_floor() and attacking == false and comboing == false and finishcombo == false:
+			animated_sprite_2d.play("idle")
+		elif is_on_floor() and dashing == false and attacking == false:
+			if Input.is_action_pressed("left") or Input.is_action_pressed("right"):
+					animated_sprite_2d.play("run")
+		if Input.is_action_just_pressed("jump"):
+			animated_sprite_2d.play("jump")
+		if Input.is_action_just_pressed("dash") and can_dash == true and not direction == 0 :
+			animated_sprite_2d.play("dash")
 
 #TO DO: make it so that the player cannot combo while running
 
@@ -383,7 +395,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		await get_tree().create_timer(0.2).timeout
 		hpbarfill.color = Color(0.92, 0.0, 0.322, 1.0)
 		await get_tree().create_timer(0.2).timeout
-	elif area.is_in_group("saw_trap"):
+	elif area.is_in_group("seedlingcharging"):
 		dmgtintanimation.play("Dmgtint")
 		ShakeAnimation.play("Shake1")
 		camera._screenshake()
@@ -433,56 +445,71 @@ func _stopstopwatch():
 	stopwatchstopped = true
 
 func _score():
-	var timescore = 0
+	var timescore
 	ResultsScreenOverlay.visible = true
 	timelabel.text = "Time:" + str(time)
 	HPremaininglabel.text = "HP Remaining: " + str(health)
+	enemiesslainlabel.text = "Enemies slain: " + str(EnemiesKilled)
 	levellabel.visible = false
 	if get_tree().current_scene.name == "level1":
-		if time <= 25:
+		if time < 35:
+			timescore = 6
+		if time < 45 and time > 35:
+			timescore = 5
+		if time < 55 and time > 45:
+			timescore = 4
+		if time < 65 and time > 55:
+			timescore = 3
+		if time < 75 and time > 65:
+			timescore = 2
+		if time > 75:
+			timescore = 1
+		var FinalScore = timescore + EnemiesKilled + health #Max values: 6 + 5 + 100
+		if FinalScore == 111:
 			ScoreLabel.text = "P"
-		if time <= 28 and time > 25:
+		if FinalScore == 110:
 			ScoreLabel.text = "S"
-		if time <= 31 and time > 28:
+		if FinalScore < 110 and FinalScore > 108:
 			ScoreLabel.text = "A"
-		if time <= 34 and time > 31:
+		if FinalScore < 108 and FinalScore > 104:
 			ScoreLabel.text = "B"
-		if time <= 37 and time > 34:
+		if FinalScore < 104 and FinalScore > 96:
 			ScoreLabel.text = "C"
-		if time <= 40 and time > 37:
+		if FinalScore < 96 and FinalScore > 80:
 			ScoreLabel.text = "D"
-		if time >= 43:
+		if FinalScore < 80:
 			ScoreLabel.text = "F"
 	if get_tree().current_scene.name == "level2":
-		if time <= 24:
+		if time < 45:
+			timescore = 6
+		if time < 55 and time > 45:
+			timescore = 5
+		if time < 65 and time > 55:
+			timescore = 4
+		if time < 75 and time > 65:
+			timescore = 3
+		if time < 85 and time > 75:
+			timescore = 2
+		if time > 85:
+			timescore = 1
+		var FinalScore = timescore + EnemiesKilled + health #Max values: 6 + 16 + 100
+		if FinalScore == 122:
 			ScoreLabel.text = "P"
-		if time <= 30 and time > 27:
+		if FinalScore < 122 and FinalScore > 114:
 			ScoreLabel.text = "S"
-		if time <= 33 and time > 30:
+		if FinalScore < 114 and FinalScore > 102:
 			ScoreLabel.text = "A"
-		if time <= 39 and time > 36:
+		if FinalScore < 102 and FinalScore > 90:
 			ScoreLabel.text = "B"
-		if time <= 42 and time > 39:
+		if FinalScore < 90 and FinalScore > 76:
 			ScoreLabel.text = "C"
-		if time <= 45 and time > 42:
+		if FinalScore < 76 and FinalScore > 60:
 			ScoreLabel.text = "D"
-		if time >= 48:
-			ScoreLabel.text = "F"
-	if get_tree().current_scene.name == "level3":
-		if time <= 25:
-			ScoreLabel.text = "P"
-		if time <= 28 and time > 25:
-			ScoreLabel.text = "S"
-		if time <= 31 and time > 28:
-			ScoreLabel.text = "A"
-		if time <= 34 and time > 31:
-			ScoreLabel.text = "B"
-		if time <= 40 and time > 37:
-			ScoreLabel.text = "C"
-		if time <= 46 and time > 43:
-			ScoreLabel.text = "D"
-		if time >= 49:
+		if FinalScore < 60:
 			ScoreLabel.text = "F"
 
 
+
+func _KilledEnemy():
+	EnemiesKilled += 1
 	
