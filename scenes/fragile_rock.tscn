@@ -88,56 +88,12 @@ _data = {
 &"shake": SubResource("Animation_4ac3w")
 }
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_scls8"]
-particles_animation = true
-particles_anim_h_frames = 5
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_scls8"]
-load_path = "res://.godot/imported/rockparticles.png-8ee83fd8728a5d4fd1dbc5966a4051c7.ctex"
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dj38d"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(5, 5, 1)
-gravity = Vector3(0, 98, 0)
-linear_accel_min = 7.029998
-linear_accel_max = 45.369995
-radial_accel_min = -60.0
-radial_accel_max = 59.999996
-anim_offset_max = 1.0
-
 [sub_resource type="Animation" id="Animation_1fkfs"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GPUParticles2D:emitting")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(-0.033333335),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
 
 [sub_resource type="Animation" id="Animation_fkmyr"]
 resource_name = "particles"
 length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GPUParticles2D:emitting")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sdnm5"]
 _data = {
@@ -192,7 +148,6 @@ shape = SubResource("RectangleShape2D_dj38d")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=662447310]
 sprite_frames = SubResource("SpriteFrames_dj38d")
-animation = &"breaking"
 autoplay = "default"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1813518430]
@@ -204,14 +159,6 @@ shape = SubResource("RectangleShape2D_ikr2t")
 
 [node name="shakeanimation" type="AnimationPlayer" parent="." unique_id=1275798962]
 libraries/ = SubResource("AnimationLibrary_1fkfs")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=179015143]
-material = SubResource("CanvasItemMaterial_scls8")
-emitting = false
-amount = 60
-texture = SubResource("CompressedTexture2D_scls8")
-lifetime = 10.0
-process_material = SubResource("ParticleProcessMaterial_dj38d")
 
 [node name="particlesanimation" type="AnimationPlayer" parent="." unique_id=276001700]
 libraries/ = SubResource("AnimationLibrary_sdnm5")
