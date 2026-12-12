@@ -64,13 +64,6 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var HPremaininglabel = $HUD/Control/ResultsScreenOverlay/HealthRemainingLabel
 @onready var enemiesslainlabel = $HUD/Control/ResultsScreenOverlay/EnemiesSlainLabel
 @onready var ResultsScreenOverlay = $HUD/Control/ResultsScreenOverlay
-@onready var SpeedMultiplier = 1
-@onready var JumpMultiplier = 1
-@onready var MultiplierLimit = 0
-@onready var FuelFill = $HUD/Control/FuelFill
-@onready var MultiplierFill = $HUD/Control/MultiplierFill
-@onready var Fuel = 10
-@onready var MultiplierOn: bool = false
 
 
 func _ready() -> void:
@@ -81,7 +74,6 @@ func _ready() -> void:
 	levellabel.position.y = 1
 	levellabel.text = "Level 1"
 	ScoreLabel.text = ""
-	MultiplierFill.size.x = 0
 	ResultsScreenOverlay.visible = false
 	if get_tree().current_scene.name == "level1":
 		levellabel.text = "Level 1"
@@ -124,10 +116,6 @@ func _process(delta: float):
 		flipattackareasplayer.play("swordareaflipright")
 	elif direction == -1:
 		flipattackareasplayer.play("swordareaflipleft")
-	if MultiplierLimit == 11:
-		camera._screenshake()
-		MultiplierFill.color = Color(0.846, 0.0, 0.136, 1.0)
-
 
 
 func attack():
@@ -166,39 +154,6 @@ func _physics_process(delta: float) -> void:
 	if can_jump == false and is_on_floor():
 		can_jump = true
 
-# Handle Multipliers
-	if Input.is_action_just_pressed("multiplier_up") and MultiplierLimit < 11 and Fuel > 0:
-		SpeedMultiplier = SpeedMultiplier * 1.1
-		JumpMultiplier = JumpMultiplier * 1.05
-		MultiplierLimit += 1
-		MultiplierOn = true
-	if MultiplierLimit < 11:
-		MultiplierFill.color = Color("00f066")
-	if Input.is_action_just_pressed("multiplier_down") and MultiplierLimit > 0:
-		SpeedMultiplier = SpeedMultiplier * 0.9
-		JumpMultiplier = JumpMultiplier * 0.95238095238
-		MultiplierLimit += -1
-	if Fuel < 0:
-		SpeedMultiplier = 1
-		JumpMultiplier = 1
-		MultiplierLimit = 0
-		MultiplierFill.size.x += -4.5
-		MultiplierOn = false
-	if MultiplierOn == true:
-		if MultiplierLimit > 0:
-			Fuel += -0.01 * SpeedMultiplier
-	if MultiplierOn == false and Fuel < 10:
-			Fuel += 0.01
-	if MultiplierLimit == 1:
-		MultiplierOn = false
-
-
-# Display fuel left
-	FuelFill.size.x = Fuel * 4.5
-
-# Display multiplier strength
-	MultiplierFill.size.x = MultiplierLimit * 4.5
-
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -208,7 +163,7 @@ func _physics_process(delta: float) -> void:
 		dash_count = 0
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and can_jump == true:
-		velocity.y = JUMP_VELOCITY * JumpMultiplier
+		velocity.y = JUMP_VELOCITY
 		jumping = true
 		can_jump = false
 		animated_sprite_2d.play("jump")
@@ -227,7 +182,7 @@ func _physics_process(delta: float) -> void:
 	# Handle wall jump.
 	if not is_on_floor() and walljumpraycastleft.is_colliding() or walljumpraycastright.is_colliding():
 		if Input.is_action_just_pressed("jump") and wall_jumping == false:
-			velocity.y = JUMP_VELOCITY * JumpMultiplier + -50
+			velocity.y = JUMP_VELOCITY + -50
 			wall_jumping = true
 			animated_sprite_2d.play("walljump")
 			await get_tree().create_timer(1).timeout
@@ -272,9 +227,9 @@ func _physics_process(delta: float) -> void:
 
 	# Apply movement
 	if direction:
-		velocity.x = direction * SPEED * SpeedMultiplier + KNOCKBACK_VELOCITY
+		velocity.x = direction * SPEED + KNOCKBACK_VELOCITY
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, SPEED) 
 
 
 	# Apply dash
@@ -308,8 +263,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		await get_tree().create_timer(0.2).timeout
 		hpbarfill.color = Color(0.92, 0.0, 0.322, 1.0)
 		await get_tree().create_timer(0.2).timeout
-	elif area.is_in_group("fuelpickup") and Fuel < 10:
-		Fuel += 1
 	elif area.name == "crystal":
 		levellabel.text = "Level Completed!"
 		levellabel.position.x = 77

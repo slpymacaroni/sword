@@ -13,6 +13,22 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_suufx"]
 radius = 5.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(64, 192, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
 atlas = ExtResource("4_qlg0r")
 region = Rect2(96, 160, 32, 32)
@@ -53,6 +69,10 @@ region = Rect2(192, 160, 32, 32)
 atlas = ExtResource("4_qlg0r")
 region = Rect2(96, 96, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(128, 96, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
 atlas = ExtResource("4_qlg0r")
 region = Rect2(0, 0, 32, 32)
@@ -60,6 +80,26 @@ region = Rect2(0, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
 atlas = ExtResource("4_qlg0r")
 region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ni07"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l71n6"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ke2ow"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujl30"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
 atlas = ExtResource("4_qlg0r")
@@ -92,6 +132,18 @@ region = Rect2(64, 64, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
 atlas = ExtResource("4_qlg0r")
 region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(56, 32, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(102, 32, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(148, 32, 46, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("4_qlg0r")
@@ -193,6 +245,23 @@ region = Rect2(96, 96, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}],
+"loop": 0,
+"name": &"bow",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_wnwbv")
 }, {
 "duration": 1.0,
@@ -233,14 +302,37 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_60mlk")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i4ail")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a38lo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ni07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l71n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ke2ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujl30")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 1.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -274,7 +366,21 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 8.0
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 11.0
 }, {
 "frames": [{
 "duration": 0.5,
@@ -992,6 +1098,7 @@ process_priority = 1
 position = Vector2(1.90735e-06, -11)
 sprite_frames = SubResource("SpriteFrames_lioog")
 animation = &"run"
+frame_progress = 0.92690974
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=533567711]
 position = Vector2(0, -6)
@@ -1172,7 +1279,6 @@ text = "4"
 horizontal_alignment = 2
 
 [node name="ResultsScreenOverlay" type="Sprite2D" parent="HUD/Control" unique_id=666431459]
-visible = false
 position = Vector2(160, 90)
 scale = Vector2(2, 2)
 texture = ExtResource("6_ur7pv")
@@ -1238,22 +1344,6 @@ offset_bottom = 28.5
 scale = Vector2(0.2, 0.2)
 theme_override_fonts/font = ExtResource("4_dqkch")
 text = "Press [E] to continue"
-
-[node name="FuelFill" type="ColorRect" parent="HUD/Control" unique_id=689626106]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 170.0
-offset_right = 75.0
-offset_bottom = 176.0
-color = Color(0.16078432, 0.8745098, 1, 1)
-
-[node name="MultiplierFill" type="ColorRect" parent="HUD/Control" unique_id=727107317]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 159.0
-offset_right = 36.0
-offset_bottom = 165.0
-color = Color(0, 0.9411765, 0.4, 1)
 
 [node name="Dmgtintanimation" type="AnimationPlayer" parent="HUD" unique_id=398856719]
 libraries/ = SubResource("AnimationLibrary_jej6c")
