@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dob17huly2wwa"]
+
+[ext_resource type="Script" uid="uid://1bbt3sqgyaea" path="res://scripts/fish.gd" id="1_8g0i4"]
+[ext_resource type="Texture2D" uid="uid://k0wr6adudlxq" path="res://assets/sprites/FishSpritesheet.png" id="2_nub35"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dj38d"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgks6"]
+atlas = ExtResource("2_nub35")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lgmd"]
+atlas = ExtResource("2_nub35")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dj38d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgks6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lgmd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikr2t"]
+size = Vector2(14, 644)
+
+[sub_resource type="Animation" id="Animation_scls8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4ac3w"]
+resource_name = "shake"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-2, 0), Vector2(2, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-0.5, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1fkfs"]
+_data = {
+&"RESET": SubResource("Animation_scls8"),
+&"shake": SubResource("Animation_4ac3w")
+}
+
+[sub_resource type="Animation" id="Animation_1fkfs"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_fkmyr"]
+resource_name = "particles"
+length = 0.3
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sdnm5"]
+_data = {
+&"RESET": SubResource("Animation_1fkfs"),
+&"particles": SubResource("Animation_fkmyr")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ggd82"]
+size = Vector2(16, 16)
+
+[node name="Fish" type="CharacterBody2D" unique_id=675550493]
+collision_layer = 0
+script = ExtResource("1_8g0i4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=915064465]
+shape = SubResource("RectangleShape2D_dj38d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=662447310]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_dj38d")
+autoplay = "default"
+frame_progress = 0.89292026
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1813518430]
+position = Vector2(0, -212)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1877221797]
+position = Vector2(0, -126)
+shape = SubResource("RectangleShape2D_ikr2t")
+
+[node name="shakeanimation" type="AnimationPlayer" parent="." unique_id=1275798962]
+libraries/ = SubResource("AnimationLibrary_1fkfs")
+
+[node name="particlesanimation" type="AnimationPlayer" parent="." unique_id=276001700]
+libraries/ = SubResource("AnimationLibrary_sdnm5")
+
+[node name="damagingarea" type="Area2D" parent="." unique_id=629291252 groups=["saw_trap"]]
+scale = Vector2(1.24227, 1.24227)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damagingarea" unique_id=397554575]
+shape = SubResource("RectangleShape2D_ggd82")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

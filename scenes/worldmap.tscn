@@ -1,10 +1,18 @@
 [gd_scene format=4 uid="uid://cnnuqpkfe8pe4"]
 
+[ext_resource type="Script" uid="uid://maabaay5onrc" path="res://scripts/worldmap.gd" id="1_8acgm"]
 [ext_resource type="Texture2D" uid="uid://bp4lmdnylf5bb" path="res://assets/sprites/grass-iso-tileset.png" id="1_8l25j"]
 [ext_resource type="PackedScene" uid="uid://bo2kw2tac474v" path="res://scenes/iso-crystal.tscn" id="2_mqdrm"]
 [ext_resource type="Script" uid="uid://cbwtqbjjk0a40" path="res://scripts/tile_map_layer.gd" id="2_pb1l4"]
-[ext_resource type="PackedScene" uid="uid://dvx0liwsuu11l" path="res://scenes/iso_player.tscn" id="2_tahli"]
 [ext_resource type="Texture2D" uid="uid://cevp2bkqt1unk" path="res://assets/sprites/plains_tileset.png" id="3_8vx1g"]
+[ext_resource type="Texture2D" uid="uid://dbcug5niexpyy" path="res://assets/sprites/iso-crosshair.png" id="5_8acgm"]
+[ext_resource type="Texture2D" uid="uid://bdf54a4b1atax" path="res://assets/sprites/iso-goalcrystal.png" id="5_8vx1g"]
+[ext_resource type="Texture2D" uid="uid://dqij7biq3a0ld" path="res://assets/sprites/stone-iso-tileset.png" id="5_ra7vv"]
+[ext_resource type="FontFile" uid="uid://jp25ujyq7j7w" path="res://assets/fonts/PixelOperator8.ttf" id="8_dj2j8"]
+[ext_resource type="Texture2D" uid="uid://pe5114xt310u" path="res://assets/parallax/WorldMapLayer-1.png" id="10_hndj3"]
+[ext_resource type="Texture2D" uid="uid://b6x81ppr3iin0" path="res://assets/parallax/WorldMapLayer-3.png" id="12_3v0py"]
+[ext_resource type="Texture2D" uid="uid://cwmxo54dydphv" path="res://assets/parallax/WorldMapLayer-4.png" id="13_2d5ub"]
+[ext_resource type="AudioStream" uid="uid://desut8r3kmc41" path="res://assets/music/mapmusic.mp3" id="13_hndj3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tahli"]
 texture = ExtResource("1_8l25j")
@@ -20,12 +28,20 @@ texture = ExtResource("1_8l25j")
 3:0/0/texture_origin = Vector2i(0, -2)
 3:0/0/z_index = 1
 0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, -2)
 1:1/0 = 0
 1:1/0/texture_origin = Vector2i(0, -4)
 2:1/0 = 0
 2:1/0/texture_origin = Vector2i(0, -2)
 3:1/0 = 0
 3:1/0/texture_origin = Vector2i(0, -2)
+0:2/0 = 0
+0:2/0/texture_origin = Vector2i(0, -4)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, -2)
+2:2/0 = 0
+2:2/0/texture_origin = Vector2i(0, -2)
+3:2/0 = 0
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_8vx1g"]
 scenes/3/scene = ExtResource("2_mqdrm")
@@ -86,6 +102,23 @@ texture_region_size = Vector2i(16, 8)
 4:7/0 = 0
 5:7/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dj2j8"]
+texture = ExtResource("5_ra7vv")
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, -2)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, -2)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, -2)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, -2)
+2:1/0 = 0
+2:1/0/texture_origin = Vector2i(0, -2)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, -4)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, -2)
+
 [sub_resource type="TileSet" id="TileSet_ilx7y"]
 tile_shape = 1
 tile_size = Vector2i(16, 8)
@@ -93,25 +126,175 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_tahli")
 sources/1 = SubResource("TileSetScenesCollectionSource_8vx1g")
 sources/2 = SubResource("TileSetAtlasSource_8vx1g")
+sources/4 = SubResource("TileSetAtlasSource_dj2j8")
 
-[node name="Node2D" type="Node2D" unique_id=1384449871]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra7vv"]
+atlas = ExtResource("5_8vx1g")
+region = Rect2(16, 0, 16, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eg0r8"]
+atlas = ExtResource("5_8vx1g")
+region = Rect2(0, 0, 16, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ikr2t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ra7vv")
+}],
+"loop": 1,
+"name": &"cleared",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eg0r8")
+}],
+"loop": 1,
+"name": &"uncleared",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xm5vq"]
+atlas = ExtResource("5_8acgm")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8acgm"]
+atlas = ExtResource("5_8acgm")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ggd82"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xm5vq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8acgm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="WorldMap" type="Node2D" unique_id=1384449871]
+script = ExtResource("1_8acgm")
 
 [node name="foreground" type="TileMapLayer" parent="." unique_id=882366783]
 z_index = 1
 y_sort_enabled = true
 texture_filter = 1
-tile_map_data = PackedByteArray("AAAAAAEAAAABAAAAAAAAAP//AAABAAAAAAAAAAAAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAD//wcAAAABAAAAAAAAAAYAAAABAAAAAAD//wUAAAABAAAAAAAAAAIAAAABAAAAAAAAAPv/AAABAAAAAAACAP3/AAABAAAAAAAAAPz/AAADAAEAAAADAP7/AAADAAEAAAADAP3/AAABAAAAAAADAPz/AAABAAAAAAACAPj/AAABAAAAAAACAPn/AAABAAAAAAADAPr/AAABAAAAAAAAAPn/AAABAAEAAAAAAPj/AAABAAAAAAD///n/AAABAAEAAAD///v/AAACAAEAAAD///r/AAABAAAAAAD+//T/AAABAAAAAAD+//X/AAABAAAAAAD+//f/AAABAAAAAAD+//b/AAABAAAAAAD///X/AAABAAAAAAAAAPX/AAABAAAAAAABAPX/AAABAAAAAAACAPX/AAABAAAAAAD+//P/AAABAAAAAAD///L/AAABAAAAAAAAAPT/AAABAAAAAAACAPP/AAABAAAAAAACAPL/AAADAAEAAAABAPL/AAADAAEAAAAAAPH/AAABAAAAAAD///H/AAABAAAAAAD///D/AAACAAEAAAD+//H/AAABAAAAAAAAAPD/AAABAAAAAAD///f/AAADAAAAAAABAPv/AAABAAAAAAABAPn/AAABAAAAAAABAPT/AAABAAAAAAAAAPP/AAABAAEAAAAAAPL/AAABAAAAAAD///P/AAABAAEAAAD///T/AAABAAEAAAD///b/AAABAAEAAAAAAPr/AAABAAEAAAABAPr/AAABAAEAAAACAPr/AAABAAEAAAACAPv/AAABAAAAAAACAPz/AAABAAEAAAABAP7/AAABAAAAAAABAPj/AAABAAAAAAABAAIAAAABAAEAAAABAAEAAAABAAAAAAABAAAAAAABAAEAAAABAP//AAABAAEAAAAAAAUAAAABAAEAAAAAAAQAAAABAAAAAAAAAAMAAAABAAEAAAACAAQAAAABAAAAAAACAAYAAAABAAAAAAABAAcAAAABAAAAAAABAAgAAAABAAAAAAABAAYAAAABAAAAAAABAAUAAAABAAAAAAABAAQAAAABAAAAAAABAAMAAAACAAEAAAACAAAAAAABAAAAAAACAAEAAAABAAAAAAACAAIAAAACAAEAAAACAAMAAAACAAEAAAABAP3/AAACAAAAAAACAPT/AAABAAAAAAABAPP/AAABAAAAAAA=")
+position = Vector2(1, 0)
+tile_map_data = PackedByteArray("AAAAAAEABAABAAAAAAAAAAcABAABAAAAAAAAAAgABAABAAAAAAD//wcABAABAAAAAAAAAAYABAABAAAAAAD//wUABAABAAAAAAAAAAIABAABAAAAAAAAAPv/BAABAAAAAAAAAPz/AAADAAEAAAADAP7/AAADAAEAAAADAP3/BAABAAAAAAADAPz/AAABAAAAAAACAPj/AAABAAAAAAACAPn/BAABAAAAAAADAPr/AAABAAAAAAAAAPn/AAABAAEAAAAAAPj/AAABAAAAAAD///n/AAABAAEAAAD///v/AAACAAEAAAD///r/AAABAAAAAAD+//T/AAABAAAAAAD+//X/AAABAAAAAAD+//f/AAABAAAAAAD+//b/AAABAAAAAAD///X/AAABAAAAAAAAAPX/AAABAAAAAAABAPX/AAABAAAAAAACAPX/AAABAAAAAAD+//P/AAABAAAAAAD///L/AAABAAAAAAAAAPT/AAABAAAAAAACAPP/AAABAAAAAAACAPL/AAADAAEAAAABAPL/AAABAAEAAAAAAPH/AAABAAAAAAD///H/AAABAAAAAAD///D/AAACAAEAAAD+//H/AAABAAAAAAAAAPD/AAABAAAAAAD///f/AAADAAAAAAABAPn/BAABAAAAAAABAPT/AAABAAAAAAAAAPP/AAABAAEAAAAAAPL/AAABAAAAAAD///P/AAABAAEAAAD///T/AAABAAEAAAD///b/AAABAAEAAAAAAPr/AAABAAEAAAABAPr/AAABAAEAAAACAPr/AAABAAEAAAACAPv/AAABAAAAAAABAPj/AAABAAAAAAABAAIABAABAAEAAAABAAEABAABAAAAAAABAAAABAABAAEAAAAAAAUAAAABAAEAAAAAAAQABAABAAAAAAAAAAMABAABAAEAAAACAAQABAABAAAAAAACAAYABAABAAAAAAABAAcABAABAAAAAAABAAgABAABAAAAAAABAAYABAABAAAAAAABAAUABAABAAAAAAABAAQABAABAAAAAAABAAMABAABAAAAAAACAAAABAABAAAAAAACAAEABAABAAAAAAACAAIABAABAAAAAAACAAMABAABAAAAAAACAPT/AAABAAAAAAABAPP/AAABAAAAAAD//+//AAABAAAAAAABAPD/AAABAAAAAAABAPH/AAABAAEAAAAAAO//AAABAAAAAAD+//r/AAABAAAAAAD+//v/AAABAAAAAAD///z/AAABAAAAAAD///3/AAABAAAAAAD//wMABAABAAAAAAD//wQABAABAAAAAAAAAP//BAABAAAAAAAAAAAABAABAAAAAAD//wEABAABAAAAAAACAP3/BAACAAEAAAABAP7/BAABAAAAAAABAP//BAABAAEAAAACAPz/AAABAAEAAAABAPv/AAABAAAAAAABAP3/AAACAAAAAAACAPD/AAAAAAIAAAACAO//AAAAAAIAAAADAO3/AAAAAAIAAAADAO7/AAAAAAIAAAABAO//AAAAAAIAAAACAO7/AAAAAAIAAAACAO3/AAAAAAIAAAADAOz/AAAAAAIAAAAEAO7/AAAAAAIAAAADAO//AAAAAAIAAAADAPD/AAAAAAIAAAACAPH/AAAAAAIAAAADAOv/AAAAAAIAAAAEAOz/AAAAAAIAAAAEAOv/AAAAAAIAAAAEAOr/AAAAAAIAAAAFAOz/AAAAAAIAAAAEAOn/AAAAAAIAAAAFAOr/AAAAAAIAAAAFAOv/AAAAAAIAAAAFAOj/AAABAAIAAAAFAOn/AAABAAEAAAAGAOr/AAABAAIAAAAGAOn/AAABAAIAAAAHAOj/AAABAAIAAAAGAOf/AAABAAIAAAAGAOj/AAABAAEAAAAFAOf/AAABAAEAAAAFAOb/AAABAAIAAAAFAOX/AAABAAIAAAAEAOX/AAABAAIAAAAFAOT/AAACAAIAAAAFAOP/AAABAAIAAAAGAOT/AAABAAIAAAAGAOX/AAABAAEAAAAHAOb/AAABAAIAAAAGAOb/AAABAAEAAAAGAOP/AAABAAIAAAAHAOT/AAABAAEAAAAHAOf/AAABAAIAAAAGAOL/AAABAAIAAAAGAOH/AAABAAIAAAAHAOH/AAABAAIAAAAIAOL/AAABAAIAAAAHAOP/AAABAAIAAAAIAOT/AAABAAIAAAAHAOX/AAABAAIAAAAIAOD/AAABAAIAAAAIAOH/AAABAAIAAAAIAOP/AAACAAIAAAAJAOT/AAABAAIAAAAIAOX/AAACAAIAAAAJAOb/AAACAAIAAAAIAOf/AAABAAIAAAAIAOj/AAABAAIAAAAIAOb/AAABAAIAAAAHAOn/AAABAAIAAAAHAOr/AAABAAIAAAAHAOD/AAABAAIAAAAFAOH/AAABAAIAAAAGAOD/AAABAAIAAAAGAN//AAABAAIAAAAHAOL/AAABAAIAAAAHAO7/AAABAAIAAAAGAO3/AAABAAIAAAAHAO//AAABAAIAAAAHAO3/AAABAAIAAAAIAO7/AAABAAIAAAAIAOz/AAABAAIAAAAIAO3/AAABAAIAAAAJAOr/AAABAAIAAAAIAOv/AAABAAIAAAAJAOz/AAABAAIAAAAJAOn/AAABAAIAAAAEAO3/AAAAAAIAAAA=")
 tile_set = SubResource("TileSet_ilx7y")
 script = ExtResource("2_pb1l4")
 
-[node name="iso-player" parent="." unique_id=13616659 instance=ExtResource("2_tahli")]
-position = Vector2(20, 18)
+[node name="Levels" type="Node" parent="." unique_id=225881458]
 
-[node name="Camera2D" type="Camera2D" parent="iso-player" unique_id=1221749989]
+[node name="Level1" type="Node2D" parent="Levels" unique_id=1074801482]
+z_index = 3
+position = Vector2(16, 23)
 
-[node name="foreground2" type="TileMapLayer" parent="." unique_id=1845042324]
-z_index = 1
-y_sort_enabled = true
-texture_filter = 1
-tile_set = SubResource("TileSet_ilx7y")
-script = ExtResource("2_pb1l4")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Levels/Level1" unique_id=1426448067]
+position = Vector2(1, -8)
+sprite_frames = SubResource("SpriteFrames_ikr2t")
+animation = &"uncleared"
+
+[node name="level1marker" type="Marker2D" parent="Levels/Level1" unique_id=536824291]
+position = Vector2(1, 0)
+
+[node name="Level2" type="Node2D" parent="Levels" unique_id=1333488398]
+z_index = 3
+position = Vector2(16, -49)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Levels/Level2" unique_id=1023676588]
+position = Vector2(1, -8)
+sprite_frames = SubResource("SpriteFrames_ikr2t")
+animation = &"uncleared"
+
+[node name="level2marker" type="Marker2D" parent="Levels/Level2" unique_id=192882437]
+position = Vector2(1, 0)
+
+[node name="Level3" type="Node2D" parent="Levels" unique_id=1005934592]
+z_index = 3
+position = Vector2(125, -111)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Levels/Level3" unique_id=472990455]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_ikr2t")
+animation = &"uncleared"
+
+[node name="level3marker" type="Marker2D" parent="Levels/Level3" unique_id=445349125]
+
+[node name="crosshair" type="AnimatedSprite2D" parent="." unique_id=1063884094]
+z_index = 5
+position = Vector2(16, 23)
+sprite_frames = SubResource("SpriteFrames_ggd82")
+autoplay = "default"
+frame_progress = 0.96667206
+
+[node name="Camera2D" type="Camera2D" parent="crosshair" unique_id=465435696]
+position_smoothing_enabled = true
+
+[node name="Label" type="Label" parent="crosshair" unique_id=265265402]
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 46.0
+offset_bottom = 17.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("8_dj2j8")
+text = "[E]"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1185778044]
+
+[node name="Control" type="Control" parent="HUD" unique_id=2106236845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Levellabel" type="Label" parent="HUD/Control" unique_id=122697183]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 354.0
+offset_bottom = 19.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_dj2j8")
+
+[node name="BGparallax" type="Node2D" parent="." unique_id=1683440708]
+z_index = -4096
+
+[node name="Parallax2D" type="Parallax2D" parent="BGparallax" unique_id=1517947472]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(320, 180)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BGparallax/Parallax2D" unique_id=1963700711]
+texture = ExtResource("10_hndj3")
+
+[node name="Parallax2D3" type="Parallax2D" parent="BGparallax" unique_id=2024614306]
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(320, 180)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BGparallax/Parallax2D3" unique_id=1088355566]
+texture = ExtResource("12_3v0py")
+
+[node name="Parallax2D4" type="Parallax2D" parent="BGparallax" unique_id=1294295004]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(320, 180)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BGparallax/Parallax2D4" unique_id=1397217889]
+position = Vector2(-210, -62)
+texture = ExtResource("13_2d5ub")
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=53977347]
+stream = ExtResource("13_hndj3")
+volume_db = 6.0
+autoplay = true
+parameters/looping = true

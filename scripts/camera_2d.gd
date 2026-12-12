@@ -1,5 +1,5 @@
 extends Camera2D
-var PANNING_SPEED = 25
+var PANNING_SPEED = 90
 var direction
 
 # Called when the node enters the scene tree for the first time.
@@ -10,21 +10,25 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	direction = Input.get_axis("left", "right")
 	if direction == -1:
-		offset.x = move_toward(offset.x, -30, delta * PANNING_SPEED)
+		offset.x = move_toward(offset.x, -90, delta * PANNING_SPEED)
 	if direction == 1:
-		offset.x = move_toward(offset.x, +30, delta * PANNING_SPEED)
+		offset.x = move_toward(offset.x, +90, delta * PANNING_SPEED)
 
 
 	
 func _screenshake() -> void:
-	offset.x = -4
-	await get_tree().create_timer(0.1).timeout
-	offset.x = 4
-	await get_tree().create_timer(0.1).timeout
-	offset.x = -3
-	await get_tree().create_timer(0.1).timeout
-	offset.x = 3
-	await get_tree().create_timer(0.1).timeout
-	offset.x = 1
-	await get_tree().create_timer(0.1).timeout
-	offset.x = 0
+	offset.y = randf_range(-3 , 3)
+	await get_tree().create_timer(0.2).timeout
+	offset.y = randf_range(-3 , 3)
+	await get_tree().create_timer(0.2).timeout
+
+	offset.y = 0
+
+func _zoomout():
+	zoom = zoom / 1.017
+
+func _zoomin():
+	zoom = zoom * 1.017
+
+func _resetzoom():
+	zoom = Vector2(1 , 1)
