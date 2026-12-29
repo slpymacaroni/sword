@@ -10,7 +10,7 @@ I am aware that the web version is quite laggy, but whatever lol idk anymore.
 
 Oh yeah and name is still TBD
 
-This project was originally created almost a year and a half ago as of writing this (11/17/2026) as my very first godot game. It was then submitted to the very serious juniper dev game jam, and I am still working on it to this day. As such, this is the result of months of tweaks, changes, new features, but here is the main stuff I did to differentiate it from just being a tutorial project:
+This project was originally created almost a year and a half ago as of writing this (11/17/2026) as my very first godot game. It was then submitted to the very serious juniper dev game jam, and I am still working on it to this day. As such, this is the result of months of tweaks, changes, new features, etc.. As such, it is basically impossible to document what I've been working on before I made this repo, but here is the main stuff I did to differentiate it from just being a tutorial project:
 
 \-Added simple combat, with a three-hit VERY BUGGY combo system and jump attacks
 
@@ -28,15 +28,13 @@ This project was originally created almost a year and a half ago as of writing t
 
 \-Added particles and a parallax BG
 
-\-And more...
-
-What I'm working on right now:
-
-\-Isometric world map to switch between levels (DONE)
-
 \-A new enemy that I like to call a seedling (name TBD) which is just a slime but tankier and that'll charge at you or something similar (DONE)
 
 \-A parry function cuz that's always fun
+
+\-And more...
+
+What I'm working on right now:
 
 \-An actual working inventory system with weapons and consumables
 
