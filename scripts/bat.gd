@@ -1,0 +1,207 @@
+extends CharacterBody2D
+
+enum State {
+	PATROL,
+	PURSUE,
+	IDLE,
+}
+
+var SPEED = randf_range(2300.0 , 2700.0)
+var JUMP_VELOCITY = -200.0
+var KNOCKBACK_VELOCITY = 0
+@export var health: int = 3
+@export var dead: bool = false
+@export var minimum_patrol_time: float = 2.0
+@export var maximum_patrol_time: float = 3.5
+
+const HPDROP = preload("res://scenes/healthpickup.tscn")
+
+var direction_x: float = 0.0
+var direction_y: float = 0.0
+var state: State = State.PATROL
+var patrol_timer: Timer
+var do_loop: bool = true
+var jump_timer: Timer
+
+@onready var detection_range: Area2D = $detectionrange
+@onready var spotted_indicator: AnimationPlayer = $spottedindicator
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var ray_castright: RayCast2D = $RayCastright
+@onready var ray_castdown: RayCast2D = $RayCastdown
+@onready var ray_castleft: RayCast2D = $RayCastleft
+@onready var ray_castdownleft: RayCast2D = $RayCastdownleft
+@onready var ray_castdownright: RayCast2D = $RayCastdownright
+@onready var looptimer: Timer = $looptimer
+@onready var player = $"../../player"
+@onready var hurtsound = $hurtsound
+@onready var hurt: bool = false
+@onready var hurtparticles = $Hurtparticles
+@onready var hitbox = $hitbox
+@onready var dmgtextanimation = $DmgTextAnimation
+@onready var dmglabel = $dmglabel
+@onready var swordDmg = 20
+@onready var marker2d = $Marker2D
+@onready var parried: bool = false
+@onready var stunnedanimationplayer = $StunnedAnimationPlayer
+@onready var HitMarker = $HitMarker
+
+
+func _ready() -> void: #randomly change directions during patrolling.
+	detection_range.body_entered.connect(_on_player_detected)
+	patrol_timer = Timer.new()
+	add_child(patrol_timer)
+	patrol_timer.one_shot = true
+	patrol_timer.timeout.connect(_on_patrol_timer_timeout)
+	patrol_timer.start(randf_range(minimum_patrol_time, maximum_patrol_time))
+	spotted_indicator.play("RESET")
+	stunnedanimationplayer.play("RESET")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
+	if health <= 0:
+		hurtsound.play()
+		player._KilledEnemy()
+		var x = randf_range(0,4)
+		if x > 3 :
+			var drop = HPDROP.instantiate()
+			get_parent().add_child(drop)
+			drop.position = marker2d.global_position
+		queue_free()
+	# Add movement based on state
+	match state:
+		State.PATROL:
+			if hurt == false:
+				animated_sprite_2d.play("walking")
+		State.PURSUE: #Currently the enemy will chase the player right off a cliff.
+			face(player)
+			if hurt == false:
+				animated_sprite_2d.play("walking")
+			direction_x = round(player.global_position - global_position).x
+			if direction_x < 0:
+				direction_x = -1
+			elif direction_x  > 0:
+				direction_x = 1
+			direction_y = round(player.global_position - global_position).y + randf_range(-2.5, -15)
+			if direction_y < 0:
+				direction_y = -1
+			elif direction_y  > 0:
+				direction_y = 1
+		State.IDLE:
+			direction_x = 0.0
+			direction_y = 0.0
+			if hurt == false:
+				animated_sprite_2d.play("walking")
+	if direction_x and parried == false:
+		velocity.x =  delta * direction_x * SPEED + KNOCKBACK_VELOCITY + randf_range(-20 , 20)
+		_flip(direction_x)
+	if direction_y and parried == false:
+		velocity.y =  delta * direction_y * SPEED + KNOCKBACK_VELOCITY + randf_range(-20 , 20)
+
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.y = move_toward(velocity.y, 0, SPEED)
+	move_and_slide()
+
+func face(node: Node2D) -> void:
+	_flip(node.position.x - position.x)
+
+func _flip(direction_float: float) -> void:
+	if direction_float < 0:
+		animation_player.play("detectionrangeleft")
+	else:
+		animation_player.play("detectionrangeright")
+
+func _on_player_detected(body: Node2D) -> void:
+	player = body
+	spotted_indicator.play("spotted")
+	state = State.PURSUE
+	patrol_timer.stop()
+
+func _on_patrol_timer_timeout() -> void:
+	state = [State.PATROL, State.PATROL, State.IDLE].pick_random() #Simple weighted choice
+	if state == State.PATROL: #If patrolling, pick a random direction -> left (-1) or right (1)
+		direction_x = [-1, 1].pick_random()
+		direction_y = [-1, 1].pick_random()
+	patrol_timer.start(randf_range(minimum_patrol_time, maximum_patrol_time)) #Kick off the timer again
+# Thanks to dragonforge-dev on the godot forum or on itch.io for providing (most of) the code mentioned above.
+
+func _on_looptimer_timeout() -> void:
+	do_loop = false
+
+func _on_hurtbox_area_entered(area: Area2D) -> void:
+	if area.is_in_group("sword"):
+		HitMarker.play("slash")
+		player._EnemyHit()
+		health = health - swordDmg
+		hurt = true
+		dmglabel.text = "-" + str(swordDmg)
+		state = State.PURSUE
+		hurtsound.play()
+		animated_sprite_2d.play("hurt")
+		dmgtextanimation.play("DmgTextAnimation")
+		if global_position.x > player.global_position.x : # if the player is on the left
+			KNOCKBACK_VELOCITY = randf_range(75.0 , 150.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesRight")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+		else: # if the player is on the right
+			KNOCKBACK_VELOCITY = randf_range(-75.0 , -150.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesLeft")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+	if area.is_in_group("ParryArea"):
+		hurtsound.play()
+		player._EnemyHit()
+		animated_sprite_2d.play("hurt")
+		player._EnemyParried()
+		stunnedanimationplayer.play("shake")
+		HitMarker.play("stun")
+		if global_position.x > player.global_position.x : # if the player is on the left
+			KNOCKBACK_VELOCITY = randf_range(150.0 , 300.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesRight")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+		else: # if the player is on the right
+			KNOCKBACK_VELOCITY = randf_range(-150.0 , -300.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesLeft")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+		parried = true
+		await get_tree().create_timer(2).timeout
+		parried = false
+	if area.is_in_group("seedlingcharging"):
+		health = health - 30
+		dmglabel.text = "-" + str(30)
+		hurtsound.play()
+		dmgtextanimation.play("DmgTextAnimation")
+		velocity.y = -200
+		hurtparticles.play("ParticlesRight")
+		await get_tree().create_timer(0.1).timeout
+		KNOCKBACK_VELOCITY = 0
+		await get_tree().create_timer(0.2).timeout
+		hurt = false
+	if area.is_in_group("spikeball"):
+		health = health - 50
+		dmglabel.text = "-" + str(50)
+		hurtsound.play()
+		dmgtextanimation.play("DmgTextAnimation")
+		velocity.y = -200
+		hurtparticles.play("ParticlesRight")
+		await get_tree().create_timer(0.1).timeout
+		KNOCKBACK_VELOCITY = 0
+		await get_tree().create_timer(0.2).timeout
+		hurt = false

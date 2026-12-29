@@ -1,7 +1,7 @@
-[gd_scene load_steps=20 format=3 uid="uid://cth7arrlmwyvk"]
+[gd_scene format=3 uid="uid://cth7arrlmwyvk"]
 
 [ext_resource type="Texture2D" uid="uid://bnskfq4shycvm" path="res://assets/sprites/world_tileset - Copy (3).png" id="1_bdk6y"]
-[ext_resource type="Texture2D" uid="uid://bukb4236av81i" path="res://assets/sprites/checkpoint.png" id="2_s3811"]
+[ext_resource type="Texture2D" uid="uid://bukb4236av81i" path="res://assets/sprites/goalcrystal.png" id="2_s3811"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s3811"]
 atlas = ExtResource("1_bdk6y")
@@ -76,7 +76,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p1n2c")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 3.0
 }, {
@@ -93,7 +93,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5exq1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 5.0
 }, {
@@ -110,7 +110,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b6428")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_1",
 "speed": 5.0
 }, {
@@ -127,7 +127,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uvc0e")
 }],
-"loop": false,
+"loop": 0,
 "name": &"new_animation_2",
 "speed": 10.0
 }, {
@@ -138,14 +138,14 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mmdeg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_3",
 "speed": 3.0
 }]
 
-[node name="water" type="Node2D"]
+[node name="water2" type="Node2D" unique_id=1469156545]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=216655688]
 sprite_frames = SubResource("SpriteFrames_ewrsg")
 autoplay = "default"
 frame_progress = 0.52029246

@@ -43,6 +43,9 @@ var jump_timer: Timer
 @onready var dmglabel = $dmglabel
 @onready var swordDmg = 20
 @onready var marker2d = $Marker2D
+@onready var parried: bool = false
+@onready var stunnedanimationplayer = $StunnedAnimationPlayer
+@onready var HitMarker = $HitMarker
 
 
 func _ready() -> void: #randomly change directions during patrolling.
@@ -53,6 +56,7 @@ func _ready() -> void: #randomly change directions during patrolling.
 	patrol_timer.timeout.connect(_on_patrol_timer_timeout)
 	patrol_timer.start(randf_range(minimum_patrol_time, maximum_patrol_time))
 	spotted_indicator.play("RESET")
+	stunnedanimationplayer.play("RESET")
 	jump_timer = Timer.new()
 	add_child(jump_timer)
 	jump_timer.timeout.connect(_on_jump_timer_timeout)
@@ -64,8 +68,8 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		hurtsound.play()
 		player._KilledEnemy()
-		var x = randf_range(0,7)
-		if x < 6 :
+		var x = randf_range(0 , 2)
+		if x > 1 :
 			var drop = HPDROP.instantiate()
 			get_parent().add_child(drop)
 			drop.position = marker2d.global_position
@@ -107,12 +111,11 @@ func _physics_process(delta: float) -> void:
 			direction = 0.0
 			if hurt == false:
 				animated_sprite_2d.play("idle")
-	if direction:
+	if direction and parried == false:
 		velocity.x =  delta * direction * SPEED + KNOCKBACK_VELOCITY
 		_flip(direction)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-	
 	move_and_slide()
 
 func face(node: Node2D) -> void:
@@ -124,10 +127,6 @@ func _flip(direction_float: float) -> void:
 		animation_player.play("detectionrangeleft")
 	else:
 		animation_player.play("detectionrangeright")
-
-# You don't need to check the body name.
-# Instead, put the Player on a separate physics layer,
-# and have the Area2D only check that layer
 
 func _on_player_detected(body: Node2D) -> void:
 	player = body
@@ -144,10 +143,11 @@ func _on_patrol_timer_timeout() -> void:
 
 func _on_looptimer_timeout() -> void:
 	do_loop = false
-	print("test")
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("sword"):
+		HitMarker.play("slash")
+		player._EnemyHit()
 		health = health - swordDmg
 		hurt = true
 		dmglabel.text = "-" + str(swordDmg)
@@ -171,6 +171,32 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			KNOCKBACK_VELOCITY = 0
 			await get_tree().create_timer(0.2).timeout
 			hurt = false
+	if area.is_in_group("ParryArea"):
+		hurtsound.play()
+		player._EnemyHit()
+		animated_sprite_2d.play("hurt")
+		player._EnemyParried()
+		stunnedanimationplayer.play("shake")
+		HitMarker.play("stun")
+		if global_position.x > player.global_position.x : # if the player is on the left
+			KNOCKBACK_VELOCITY = randf_range(150.0 , 300.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesRight")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+		else: # if the player is on the right
+			KNOCKBACK_VELOCITY = randf_range(-150.0 , -300.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesLeft")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+		parried = true
+		await get_tree().create_timer(2).timeout
+		parried = false
 	if area.is_in_group("seedlingcharging"):
 		health = health - 30
 		dmglabel.text = "-" + str(30)
@@ -182,6 +208,18 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 		KNOCKBACK_VELOCITY = 0
 		await get_tree().create_timer(0.2).timeout
 		hurt = false
+	if area.is_in_group("spikeball"):
+		health = health - 50
+		dmglabel.text = "-" + str(50)
+		hurtsound.play()
+		dmgtextanimation.play("DmgTextAnimation")
+		velocity.y = -200
+		hurtparticles.play("ParticlesRight")
+		await get_tree().create_timer(0.1).timeout
+		KNOCKBACK_VELOCITY = 0
+		await get_tree().create_timer(0.2).timeout
+		hurt = false
+
 
 func _on_jump_timer_timeout() -> void:
 	if is_on_floor():

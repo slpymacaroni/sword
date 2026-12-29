@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://djjt1jhbm4vyr"]
+
+[ext_resource type="Script" uid="uid://djbucgrbh3thj" path="res://scripts/spike_ball.gd" id="1_vi3hf"]
+[ext_resource type="Texture2D" uid="uid://dysyflcio8hf2" path="res://assets/sprites/SpikeBall.png" id="2_vi3hf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o3sye"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_24ks5"]
+radius = 22.203604
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_63e4f"]
+radius = 260.0
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=968446845]
+can_sleep = false
+freeze = true
+script = ExtResource("1_vi3hf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=998044840]
+shape = SubResource("CircleShape2D_o3sye")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1041321269]
+z_index = -1
+position = Vector2(2.3841858e-07, 2.3841858e-07)
+scale = Vector2(1.1377196, 1.1377196)
+texture = ExtResource("2_vi3hf")
+
+[node name="DamagingArea" type="Area2D" parent="." unique_id=986339491 groups=["spikeball"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamagingArea" unique_id=2072880293]
+shape = SubResource("CircleShape2D_24ks5")
+
+[node name="DetectionRange" type="Area2D" parent="." unique_id=1696068851]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" unique_id=711888568]
+shape = SubResource("CircleShape2D_63e4f")
+
+[connection signal="area_entered" from="DetectionRange" to="." method="_on_detection_range_area_entered"]

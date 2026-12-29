@@ -46,9 +46,12 @@ var jump_timer: Timer
 @onready var detectionrangecollision = $detectionrange/CollisionShape2D
 @onready var damagingarea = $damagingarea
 @onready var debuglabel = $debuglabel
-
+@onready var stunnedanimationplayer = $StunnedAnimationPlayer
+@onready var parried: bool = false
+@onready var HitMarker = $HitMarker
 
 func _ready() -> void: #randomly change directions during patrolling.
+	HitMarker.play("blank")
 	patrol_timer = Timer.new()
 	add_child(patrol_timer)
 	patrol_timer.one_shot = true
@@ -117,7 +120,7 @@ func _physics_process(delta: float) -> void:
 				SPEED = 0
 				jump_timer.stop()
 				animated_sprite_2d.play("hurt")
-				KNOCKBACK_VELOCITY = randf_range(300.0 , 300.0)
+				KNOCKBACK_VELOCITY = randf_range(-150.0 , -300.0)
 				await get_tree().create_timer(0.1).timeout
 				KNOCKBACK_VELOCITY = 0
 				await get_tree().create_timer(0.2).timeout
@@ -129,7 +132,7 @@ func _physics_process(delta: float) -> void:
 				SPEED = 0
 				jump_timer.stop()
 				animated_sprite_2d.play("hurt")
-				KNOCKBACK_VELOCITY = randf_range(-300 , -300)
+				KNOCKBACK_VELOCITY = randf_range(150 , 300)
 				await get_tree().create_timer(0.1).timeout
 				KNOCKBACK_VELOCITY = 0
 				await get_tree().create_timer(0.2).timeout
@@ -140,12 +143,11 @@ func _physics_process(delta: float) -> void:
 
 
 
-	if direction:
-		velocity.x = (direction * SPEED + KNOCKBACK_VELOCITY) * delta 
+	if direction and parried == false:
+		velocity.x = direction * (SPEED * delta) + KNOCKBACK_VELOCITY
 		_flip(direction)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-	
 	move_and_slide()
 
 func _process(delta: float) -> void:
@@ -183,12 +185,14 @@ func _on_looptimer_timeout() -> void:
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("sword"):
+		HitMarker.play("slash")
+		player._EnemyHit()
 		health = health - swordDmg
 		dmglabel.text = "-" + str(swordDmg)
 		hurtsound.play()
 		dmgtextanimation.play("DmgTextAnimation")
 		if global_position.x > player.global_position.x: # if the player is on the left
-			KNOCKBACK_VELOCITY = randf_range(320.5 , 750.0)
+			KNOCKBACK_VELOCITY = randf_range(35 , 75.0)
 			velocity.y = randf_range( -75, -100.0 )
 			hurtparticles.play("ParticlesRight")
 			await get_tree().create_timer(0.1).timeout
@@ -196,7 +200,7 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			await get_tree().create_timer(0.2).timeout
 			hurt = false
 		else: # if the player is on the right
-			KNOCKBACK_VELOCITY = randf_range(-320.5 , -750.0)
+			KNOCKBACK_VELOCITY = randf_range(-35 , -75.0)
 			velocity.y = randf_range( -75, -100.0 )
 			hurtparticles.play("ParticlesLeft")
 			await get_tree().create_timer(0.1).timeout
@@ -214,6 +218,34 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 		KNOCKBACK_VELOCITY = 0
 		await get_tree().create_timer(0.2).timeout
 		hurt = false
+	if area.is_in_group("ParryArea"):
+		hurtsound.play()
+		player._EnemyHit()
+		animated_sprite_2d.play("hurt")
+		player._EnemyParried()
+		stunnedanimationplayer.play("shake")
+		state = State.PATROL
+		HitMarker.play("stun")
+		if global_position.x > player.global_position.x : # if the player is on the left
+			KNOCKBACK_VELOCITY = randf_range(150.0 , 300.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesRight")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+		else: # if the player is on the right
+			KNOCKBACK_VELOCITY = randf_range(-150.0 , -300.0)
+			velocity.y = randf_range( -75, -100.0 )
+			hurtparticles.play("ParticlesLeft")
+			await get_tree().create_timer(0.1).timeout
+			KNOCKBACK_VELOCITY = 0
+			await get_tree().create_timer(0.2).timeout
+			hurt = false
+		parried = true
+		await get_tree().create_timer(2).timeout
+		parried = false
+
 
 func _on_jump_timer_timeout() -> void:
 	if is_on_floor():

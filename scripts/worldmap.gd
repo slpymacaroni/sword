@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("jump"):
 			crosshair.global_position = level2marker.global_position #Jump the crosshair to level2
 	if crosshair.global_position == level2marker.global_position: #If the crosshair is on level2
-		levellabel.text = "Level 2: Seedling Heights" #The level's name
+		levellabel.text = "Level 2: Rolling Plains" #The level's name
 		if Input.is_action_just_pressed("interact"):
 			get_tree().change_scene_to_file("res://scenes/level2.tscn")
 		if Input.is_action_just_pressed("down"):

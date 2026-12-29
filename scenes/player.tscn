@@ -13,22 +13,6 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_suufx"]
 radius = 5.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
-atlas = ExtResource("4_qlg0r")
-region = Rect2(96, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
-atlas = ExtResource("4_qlg0r")
-region = Rect2(0, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
-atlas = ExtResource("4_qlg0r")
-region = Rect2(32, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
-atlas = ExtResource("4_qlg0r")
-region = Rect2(64, 192, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
 atlas = ExtResource("4_qlg0r")
 region = Rect2(96, 160, 32, 32)
@@ -117,6 +101,10 @@ region = Rect2(64, 96, 32, 32)
 atlas = ExtResource("4_qlg0r")
 region = Rect2(96, 96, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(128, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_31cv2"]
 atlas = ExtResource("4_qlg0r")
 region = Rect2(0, 64, 32, 32)
@@ -132,18 +120,6 @@ region = Rect2(64, 64, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
 atlas = ExtResource("4_qlg0r")
 region = Rect2(96, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
-atlas = ExtResource("4_qlg0r")
-region = Rect2(56, 32, 46, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
-atlas = ExtResource("4_qlg0r")
-region = Rect2(102, 32, 46, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
-atlas = ExtResource("4_qlg0r")
-region = Rect2(148, 32, 46, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("4_qlg0r")
@@ -245,23 +221,6 @@ region = Rect2(96, 96, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3v2ag")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ur7pv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y4r1p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d2wvv")
-}],
-"loop": 0,
-"name": &"bow",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_wnwbv")
 }, {
 "duration": 1.0,
@@ -353,6 +312,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}],
+"loop": 1,
+"name": &"parry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_31cv2")
 }, {
 "duration": 1.0,
@@ -367,20 +334,6 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dqkch")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qhqgy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qlg0r")
-}],
-"loop": 1,
-"name": &"spin",
-"speed": 11.0
 }, {
 "frames": [{
 "duration": 0.5,
@@ -603,6 +556,18 @@ tracks/9/keys = {
 "update": 0,
 "values": [Vector2(5, -10)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("parryarea/parrycollision:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, -6)]
+}
 
 [sub_resource type="Animation" id="Animation_dqkch"]
 resource_name = "hit_immunity"
@@ -786,6 +751,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(-13, -10)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("parryarea/parrycollision:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-10, -6)]
+}
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
 resource_name = "swordareaflipright"
@@ -839,6 +816,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(5, -10)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("parryarea/parrycollision:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, -6)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_eay50"]
 _data = {
@@ -850,31 +839,6 @@ _data = {
 &"sword1": SubResource("Animation_fjrip"),
 &"swordareaflipleft": SubResource("Animation_qlg0r"),
 &"swordareaflipright": SubResource("Animation_tuyoq")
-}
-
-[sub_resource type="Animation" id="Animation_y4r1p"]
-length = 0.001
-
-[sub_resource type="Animation" id="Animation_qhqgy"]
-resource_name = "hit_immunity"
-step = 0.022
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("playerhitbox/CollisionShape2D:disabled")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_oprun"]
-_data = {
-&"RESET": SubResource("Animation_y4r1p"),
-&"hit_immunity": SubResource("Animation_qhqgy")
 }
 
 [sub_resource type="Animation" id="Animation_jej6c"]
@@ -1026,6 +990,49 @@ _data = {
 &"RESET": SubResource("Animation_60mlk")
 }
 
+[sub_resource type="Animation" id="Animation_i4ail"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("playerhitbox/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_y4r1p"]
+resource_name = "hit_immunity"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("playerhitbox/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d2wvv"]
+_data = {
+&"RESET": SubResource("Animation_i4ail"),
+&"hit_immunity": SubResource("Animation_y4r1p")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dj38d"]
+radius = 5.0990195
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y4r1p"]
+radius = 4.0
+height = 24.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smehm"]
 radius = 4.0
 height = 45.0
@@ -1043,9 +1050,6 @@ radius = 11.18034
 [sub_resource type="CircleShape2D" id="CircleShape2D_ikr2t"]
 radius = 8.062258
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
-radius = 5.0
-
 [sub_resource type="Animation" id="Animation_d2wvv"]
 resource_name = "Dmgtint"
 tracks/0/type = "value"
@@ -1061,15 +1065,43 @@ tracks/0/keys = {
 "values": [1.0, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_l71n6"]
+resource_name = "Parrytint"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Parrytint:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
 [sub_resource type="Animation" id="Animation_3v2ag"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/Damagetint:energy")
+tracks/0/path = NodePath("Control/Parrytint:energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Damagetint:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -1079,7 +1111,46 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jej6c"]
 _data = {
 &"Dmgtint": SubResource("Animation_d2wvv"),
+&"Parrytint": SubResource("Animation_l71n6"),
 &"RESET": SubResource("Animation_3v2ag")
+}
+
+[sub_resource type="Animation" id="Animation_a38lo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD/Control/ComboLabel:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4ni07"]
+resource_name = "shake"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD/Control/ComboLabel:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(5, 0), Vector2(-5, 0), Vector2(5, 0), Vector2(-5, 0), Vector2(3, 0), Vector2(-3, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l71n6"]
+_data = {
+&"RESET": SubResource("Animation_a38lo"),
+&"shake": SubResource("Animation_4ni07")
 }
 
 [node name="player" type="CharacterBody2D" unique_id=1568381374 groups=["player"]]
@@ -1097,8 +1168,9 @@ shape = SubResource("CircleShape2D_suufx")
 process_priority = 1
 position = Vector2(1.90735e-06, -11)
 sprite_frames = SubResource("SpriteFrames_lioog")
-animation = &"run"
-frame_progress = 0.92690974
+animation = &"sword1"
+frame = 3
+frame_progress = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=533567711]
 position = Vector2(0, -6)
@@ -1110,9 +1182,6 @@ libraries/ = SubResource("AnimationLibrary_eay50")
 [node name="flipattackareasplayer" type="AnimationPlayer" parent="." unique_id=716096547]
 process_physics_priority = 1
 libraries/ = SubResource("AnimationLibrary_eay50")
-
-[node name="hitimmunityplayer" type="AnimationPlayer" parent="." unique_id=1948981782]
-libraries/ = SubResource("AnimationLibrary_oprun")
 
 [node name="AnimationPlayer4" type="AnimationPlayer" parent="." unique_id=507405314]
 process_physics_priority = 1
@@ -1132,6 +1201,22 @@ libraries/ = SubResource("AnimationLibrary_4r5pv")
 
 [node name="JumpAttackPlayer" type="AnimationPlayer" parent="." unique_id=1161239537]
 libraries/ = SubResource("AnimationLibrary_i4ail")
+
+[node name="hitimmunityplayer" type="AnimationPlayer" parent="." unique_id=430140974]
+libraries/ = SubResource("AnimationLibrary_d2wvv")
+
+[node name="playerhitbox" type="Area2D" parent="." unique_id=856584687]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playerhitbox" unique_id=600854805]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_dj38d")
+
+[node name="parryarea" type="Area2D" parent="." unique_id=763477859 groups=["ParryArea"]]
+
+[node name="parrycollision" type="CollisionShape2D" parent="parryarea" unique_id=1434914452]
+position = Vector2(10, -6)
+shape = SubResource("CapsuleShape2D_y4r1p")
+disabled = true
 
 [node name="attackarea" type="Area2D" parent="." unique_id=1298557003 groups=["sword"]]
 position = Vector2(4, -6)
@@ -1204,18 +1289,15 @@ wait_time = 0.3
 wait_time = 0.4
 one_shot = true
 
+[node name="ComboCounterTimer" type="Timer" parent="." unique_id=3607308]
+wait_time = 3.0
+
 [node name="debuglabel2" type="Label" parent="." unique_id=1716487053]
 offset_left = -17.0
 offset_top = -48.0
 offset_right = 23.0
 offset_bottom = -25.0
 metadata/_edit_use_anchors_ = true
-
-[node name="playerhitbox" type="Area2D" parent="." unique_id=856584687]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="playerhitbox" unique_id=364018892]
-position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_qhqgy")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1645372146]
 
@@ -1244,6 +1326,11 @@ energy = 0.0
 [node name="icetint" type="DirectionalLight2D" parent="HUD/Control" unique_id=883818434]
 position = Vector2(160, 0)
 color = Color(0, 0.4820444, 0.8592849, 1)
+energy = 0.0
+
+[node name="Parrytint" type="DirectionalLight2D" parent="HUD/Control" unique_id=390932332]
+position = Vector2(160, 0)
+color = Color(0.98, 0.91336006, 0.3136, 1)
 energy = 0.0
 
 [node name="Levellabel" type="Label" parent="HUD/Control" unique_id=916229272]
@@ -1279,6 +1366,7 @@ text = "4"
 horizontal_alignment = 2
 
 [node name="ResultsScreenOverlay" type="Sprite2D" parent="HUD/Control" unique_id=666431459]
+visible = false
 position = Vector2(160, 90)
 scale = Vector2(2, 2)
 texture = ExtResource("6_ur7pv")
@@ -1345,8 +1433,26 @@ scale = Vector2(0.2, 0.2)
 theme_override_fonts/font = ExtResource("4_dqkch")
 text = "Press [E] to continue"
 
+[node name="ComboLabel" type="Label" parent="HUD/Control" unique_id=784353832]
+z_index = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 34.0
+offset_bottom = 18.0
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("8_smehm")
+text = "15"
+
 [node name="Dmgtintanimation" type="AnimationPlayer" parent="HUD" unique_id=398856719]
 libraries/ = SubResource("AnimationLibrary_jej6c")
+
+[node name="Parrytintanimation" type="AnimationPlayer" parent="HUD" unique_id=541469442]
+libraries/ = SubResource("AnimationLibrary_jej6c")
+
+[node name="CounterShakeAnimation" type="AnimationPlayer" parent="HUD" unique_id=733043898]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_l71n6")
 
 [node name="hurtsound" type="AudioStreamPlayer" parent="." unique_id=133951191]
 stream = ExtResource("4_tuyoq")
@@ -1364,6 +1470,7 @@ target_position = Vector2(9, 0)
 position = Vector2(0, -4)
 target_position = Vector2(-9, 0)
 
+[connection signal="area_entered" from="playerhitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_entered" from="attackarea" to="." method="_on_attackarea_area_entered"]
 [connection signal="timeout" from="jumptimer" to="." method="_on_jumptimer_timeout"]
 [connection signal="timeout" from="hitstoptimer" to="." method="_on_hitstoptimer_timeout"]
@@ -1373,4 +1480,4 @@ target_position = Vector2(-9, 0)
 [connection signal="timeout" from="spincooldowntimer" to="." method="_on_spincooldowntimer_timeout"]
 [connection signal="timeout" from="staminatimer" to="." method="_on_staminatimer_timeout"]
 [connection signal="timeout" from="freezetimer" to="." method="_on_freezetimer_timeout"]
-[connection signal="area_entered" from="playerhitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="timeout" from="ComboCounterTimer" to="." method="_on_combo_counter_timer_timeout"]
