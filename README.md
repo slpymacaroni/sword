@@ -5,7 +5,7 @@ It was originally based off of the GOAT Brackey's tutorial: https://www.youtube.
 
 You could probably tell based off of the fact that I am still using some of the assets from the tutorial lol
 
-If you want to try it out, here is a link to an (outdated) version from a few weeks ago: https://sleepymacaroni.itch.io/local-slime-infestation (placeholder name)
+If you want to try it out, here is a link to an (outdated) version from a few months ago: https://sleepymacaroni.itch.io/local-slime-infestation (placeholder name)
 I am aware that the web version is quite laggy, but whatever lol idk anymore.
 
 Oh yeah and name is still TBD
